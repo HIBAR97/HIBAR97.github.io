@@ -48,11 +48,11 @@ const PROJECTS = {
     },
     {
       id: "asiahaptics2026-pneumatic",
-      impact: "Co-authored paper, accepted",
+      impact: "Co-authored paper, Best Poster Award at AsiaHaptics 2026",
       kind: "publication",
       name: "Soft Pneumatic Actuator for AR, VR, and Feel-Through Sensation",
       cover: "assets/pub-asiahaptics-pneumatic.png",
-      status: "Accepted",
+      status: "Best Poster Award",
       date: "November 2026",
       venueLine: "AsiaHaptics 2026 (Manuscript 32)",
       authors: ["Mohammad Shadman Hashem", "Ahsan Raza", "Junghyeon Kim", "Seokhee Jeon"],
@@ -65,11 +65,19 @@ const PROJECTS = {
         "That chamber also renders controllable pressure, multi-frequency vibrotactile feedback, and impact sensations for virtual (VR) interactions, layering virtual cues on top of naturally perceived textures"
       ],
       keywords: ["Wearable haptic interface", "Soft pneumatic actuator", "Pin array", "Real texture perception", "Multi-modal haptic feedback"],
-      note: "Manuscript 32, submitted to the 2026 AsiaHaptics Conference (received July 23, 2026). Confirmed as accepted in the official research-record form (연구실적목록) submitted for graduate admissions; AsiaHaptics 2026 has not yet published its program.",
+      note: "Manuscript 32, submitted to the 2026 AsiaHaptics Conference (received July 23, 2026) and presented there (17-20 November 2026, Incheon, Korea), where the poster received the Best Poster Award on 20 November 2026.",
+      awardPhoto: {
+        src: "assets/news-asiahaptics-award.jpg",
+        caption: {
+          en: "Best Poster Award ceremony, AsiaHaptics 2026, 20 November 2026. Photo: AsiaHaptics 2026 photo gallery",
+          ko: "AsiaHaptics 2026 베스트 포스터상 시상, 2026년 11월 20일. 사진: AsiaHaptics 2026 포토 갤러리"
+        }
+      },
+      links: [{ label: "Lab news post", href: "https://haptics.khu.ac.kr/news/best-poster-award-at-asiahaptics-2026" }],
       screenshotFiles: [],
       ko: {
-        impact: "공동저자 논문, 게재 확정",
-        status: "게재 확정",
+        impact: "공동저자 논문, AsiaHaptics 2026 베스트 포스터상",
+        status: "베스트 포스터상",
         date: "2026년 11월",
         venueLine: "AsiaHaptics 2026 (Manuscript 32)",
         affiliation: "경희대학교",
@@ -81,7 +89,8 @@ const PROJECTS = {
           "같은 챔버가 조절 가능한 압력, 다중 주파수 진동, 충격감까지 렌더링해 실제로 느껴지는 질감 위에 가상 촉각 단서를 겹쳐 표현"
         ],
         keywords: ["웨어러블 햅틱 인터페이스", "소프트 공압 액추에이터", "핀 배열", "실제 질감 지각", "다중 모달 햅틱 피드백"],
-        note: "2026 AsiaHaptics Conference에 제출된 Manuscript 32 (2026년 7월 23일 접수). 대학원 입시용으로 제출한 공식 연구실적목록에 게재로 확인되어 있으며, AsiaHaptics 2026은 아직 프로그램을 공개하지 않았습니다."
+        note: "2026 AsiaHaptics Conference에 제출된 Manuscript 32 (2026년 7월 23일 접수)로, 2026년 11월 17~20일 인천에서 열린 학회에서 발표했고 11월 20일 베스트 포스터상을 받았습니다.",
+        links: [{ label: "연구실 소식 보기", href: "https://haptics.khu.ac.kr/news/best-poster-award-at-asiahaptics-2026" }]
       }
     },
     {

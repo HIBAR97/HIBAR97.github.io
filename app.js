@@ -27,7 +27,7 @@ const LABELS = {
     abstract: "📝 Abstract", contributions: "⭐️ Contributions", method: "🔧 Method", findings: "📊 Findings",
     keywords: "🏷 Keywords", figures: "📷 Figures", links: "🔗 Links",
     filingDate: "📅 Filing Date", applicationNumber: "🔢 Application No.", applicant: "🏫 Applicant", inventors: "🧑🏻‍💻 Inventors",
-    private: "Private", appLinkPrefix: "🔗 ", appStore: "📱 App Store"
+    private: "Private", appLinkPrefix: "🔗 ", appStore: "📱 App Store", award: "🏅 Award"
   },
   ko: {
     created: "📅 제작일", stack: "📋 스택", status: "⚙️ 상태", url: "🔗 URL",
@@ -38,7 +38,7 @@ const LABELS = {
     abstract: "📝 초록", contributions: "⭐️ 기여", method: "🔧 방법", findings: "📊 결과",
     keywords: "🏷 키워드", figures: "📷 그림", links: "🔗 링크",
     filingDate: "📅 출원일", applicationNumber: "🔢 출원번호", applicant: "🏫 출원인", inventors: "🧑🏻‍💻 발명자",
-    private: "비공개", appLinkPrefix: "🔗 ", appStore: "📱 App Store"
+    private: "비공개", appLinkPrefix: "🔗 ", appStore: "📱 App Store", award: "🏅 수상"
   }
 };
 
@@ -76,6 +76,9 @@ const KO_STATIC = {
   "kwe-12": "빠른 프로토타이핑 및 3D 프린팅",
 
   "news-h": "소식",
+  "news-8": "<strong>AsiaHaptics 2026 베스트 포스터상 수상</strong> 공동저자로 참여한 포스터 “Soft Pneumatic Actuator for AR, VR, and Feel-Through Sensation”. 대한민국 인천",
+  "news-7": "<strong>IOOI App Store 출시</strong> 접히는 iPhone Duo를 위한 데칼코마니 앱",
+  "news-6": "<strong>Touchstone App Store 출시</strong> iPhone이 Mac의 까만 트랙패드가 되고, 웹페이지에서 커서가 틀린 정보 위에 멈추면 진동으로 알려주는 앱",
   "news-1": "<strong>제4회 한국 햅틱스 학술대회 구두 발표</strong> “적응형 신체 착용 햅틱 피드백을 위한 IMU 기반 실시간 신체 부위 분류”를 제1저자로 발표. 대한민국 서울",
   "news-2": "<strong>특허 출원</strong> CAVE 기반 다중 프로젝션 XR 환경에서의 방탈출 콘텐츠 제공 방법 (출원번호 10-2026-0024399)",
   "news-3": "<strong>IEEE World Haptics Conference 2025 학생 혁신 챌린지 3위</strong> “Haptic Latch: 차량 도어 메커니즘의 햅틱 피드백을 통한 탑승자 안전성 향상”",
@@ -89,6 +92,7 @@ const KO_STATIC = {
   "edu-4": "서울강서고등학교, 졸업",
 
   "awards-h": "🏆 수상",
+  "awd-3": "AsiaHaptics 2026 베스트 포스터상, “Soft Pneumatic Actuator for AR, VR, and Feel-Through Sensation”",
   "awd-1": "IEEE World Haptics Conference 2025 학생 혁신 챌린지 3위, “Haptic Latch: 차량 도어 메커니즘의 햅틱 피드백을 통한 탑승자 안전성 향상”",
   "awd-2": "사내(JAVA) 경진대회 대상, Health Keeper",
 
@@ -247,6 +251,13 @@ function list(items) {
   return `<ul>${items.map(i => `<li>${i}</li>`).join("")}</ul>`;
 }
 
+function awardPhotoBlock(p) {
+  const ap = p.awardPhoto;
+  if (!ap) return "";
+  const cap = (ap.caption && typeof ap.caption === "object") ? (ap.caption[currentLang] || ap.caption.en) : ap.caption;
+  return section(L("award"), `<img class="award-photo" src="${ap.src}" alt="${cap}" loading="lazy">${cap ? `<p class="award-caption">${cap}</p>` : ""}`);
+}
+
 function pubLinks(links) {
   if (!links || !links.length) return "";
   return `<div class="pub-links">${links
@@ -290,6 +301,7 @@ function openPublicationModal(p) {
       ${section(L("findings"), list(tf(p, "findings")))}
       ${section(L("learned"), list(tf(p, "learned")))}
       ${section(L("keywords"), p.keywords && p.keywords.length ? `<p>${p.keywords.join(" · ")}</p>` : "")}
+      ${awardPhotoBlock(p)}
       ${section(L("figures"), screenshots(p.screenshotFiles))}
       ${section(L("links"), pubLinks(tf(p, "links")))}
       ${p.note ? `<div class="pub-note">ℹ️ ${tf(p, "note")}</div>` : ""}

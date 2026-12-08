@@ -820,6 +820,20 @@ ul.plain .sub {
   margin-top: 4px;
 }
 
+.award-photo {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.award-caption {
+  font-size: 13px;
+  color: var(--text-light);
+  margin: 6px 0 0;
+}
+
 .pj-video-row {
   display: flex;
   flex-wrap: wrap;
