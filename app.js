@@ -76,6 +76,8 @@ const KO_STATIC = {
   "kwe-12": "빠른 프로토타이핑 및 3D 프린팅",
 
   "news-h": "소식",
+  "news-all": "전체",
+  "news-9": "<strong>ITRC 창의자율과제 우수상 수상</strong> 초실감 XR 연구센터 (IITP ITRC 사업)",
   "news-8": "<strong>AsiaHaptics 2026 베스트 포스터상 수상</strong> 공동저자로 참여한 포스터 “Soft Pneumatic Actuator for AR, VR, and Feel-Through Sensation”. 대한민국 인천",
   "news-7": "<strong>IOOI App Store 출시</strong> 접히는 iPhone Duo를 위한 데칼코마니 앱",
   "news-6": "<strong>Touchstone App Store 출시</strong> iPhone이 Mac의 까만 트랙패드가 되고, 웹페이지에서 커서가 틀린 정보 위에 멈추면 진동으로 알려주는 앱",
@@ -92,6 +94,7 @@ const KO_STATIC = {
   "edu-4": "서울강서고등학교, 졸업",
 
   "awards-h": "🏆 수상",
+  "awd-4": "ITRC 창의자율과제 우수상, 초실감 XR 연구센터",
   "awd-3": "AsiaHaptics 2026 베스트 포스터상, “Soft Pneumatic Actuator for AR, VR, and Feel-Through Sensation”",
   "awd-1": "IEEE World Haptics Conference 2025 학생 혁신 챌린지 3위, “Haptic Latch: 차량 도어 메커니즘의 햅틱 피드백을 통한 탑승자 안전성 향상”",
   "awd-2": "사내(JAVA) 경진대회 대상, Health Keeper",
@@ -430,3 +433,36 @@ renderCards(PROJECTS.publications || [], "publications");
 renderCards(PROJECTS.patents || [], "patents");
 renderCards(PROJECTS.team, "team-projects");
 renderCards(PROJECTS.personal, "personal-projects");
+
+// News year bubbles: build one per year found in the list and show the latest first.
+function initNewsYears() {
+  const bar = document.getElementById("news-years");
+  if (!bar) return;
+  const items = [...document.querySelectorAll(".news-list > li")];
+  const yearOf = (li) => li.querySelector(".news-date").textContent.trim().slice(-4);
+  const years = [...new Set(items.map(yearOf))].sort().reverse();
+  const allButton = bar.querySelector('[data-year="all"]');
+
+  years.forEach((year) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "news-year";
+    button.dataset.year = year;
+    button.textContent = year;
+    bar.insertBefore(button, allButton);
+  });
+
+  const select = (year) => {
+    items.forEach((li) => { li.hidden = year !== "all" && yearOf(li) !== year; });
+    bar.querySelectorAll(".news-year").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.year === year));
+    });
+  };
+
+  bar.addEventListener("click", (e) => {
+    const button = e.target.closest(".news-year");
+    if (button) select(button.dataset.year);
+  });
+  select(years[0]);
+}
+initNewsYears();

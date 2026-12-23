@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Junghyeon Kim (Andy) Portfolio</title>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="style.css?v=57">
+<link rel="stylesheet" href="style.css?v=59">
 <script data-goatcounter="https://iosdevandy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -108,7 +108,18 @@
 
     <section>
       <h2 data-i18n="news-h">News</h2>
+      <div class="news-years" id="news-years">
+        <button type="button" class="news-year" data-year="all" data-i18n="news-all">All</button>
+      </div>
       <ul class="news-list">
+        <li>
+          <span class="news-icon">🏅</span>
+          <span class="news-date">DEC 2026</span>
+          <span class="news-body" data-i18n="news-9">
+            <strong>Excellence Award, ITRC Student Creative Research Project</strong>
+            Awarded by the Extended Reality Research Center (IITP ITRC program)
+          </span>
+        </li>
         <li>
           <span class="news-icon">🏆</span>
           <span class="news-date">NOV 2026</span>
@@ -204,6 +215,7 @@
       <section>
         <h2 data-i18n="awards-h">🏆 Awards</h2>
         <ul class="plain">
+          <li data-i18n="awd-4">Excellence Award, ITRC Student Creative Research Project, Extended Reality Research Center</li>
           <li data-i18n="awd-3">Best Poster Award, AsiaHaptics 2026, “Soft Pneumatic Actuator for AR, VR, and Feel-Through Sensation”</li>
           <li data-i18n="awd-1">3rd Place, IEEE World Haptics Conference 2025 Student Innovation Challenge, “Haptic Latch: Enhancing Passenger Safety with Haptic Feedback in Vehicle Door Mechanisms”</li>
           <li data-i18n="awd-2">Grand Prize, In-house (JAVA) Competition, Health Keeper</li>
@@ -386,6 +398,6 @@
   </div>
 
   <script src="projects.js?v=25"></script>
-  <script src="app.js?v=35"></script>
+  <script src="app.js?v=37"></script>
 </body>
 </html>

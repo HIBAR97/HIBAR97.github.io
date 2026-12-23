@@ -1068,3 +1068,46 @@ ul.plain .sub {
     gap: 0;
   }
 }
+
+.news-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.news-year {
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-light);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+}
+
+.news-year:active {
+  transform: scale(0.96);
+}
+
+.news-year[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.news-list li[hidden] {
+  display: none;
+}
+
+.news-list li:not([hidden]):not(:has(~ li:not([hidden]))) {
+  border-bottom: none;
+}
+
+/* Breathing room between News and Education/Awards in the single-column layout. */
+.wide-columns > hr {
+  margin: 64px 0 48px;
+}
