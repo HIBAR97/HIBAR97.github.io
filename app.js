@@ -94,10 +94,10 @@ const KO_STATIC = {
   "edu-4": "서울강서고등학교, 졸업",
 
   "awards-h": "🏆 수상",
-  "awd-4": "ITRC 창의자율과제 우수상, 초실감 XR 연구센터",
-  "awd-3": "AsiaHaptics 2026 베스트 포스터상, “Soft Pneumatic Actuator for AR, VR, and Feel-Through Sensation”",
-  "awd-1": "IEEE World Haptics Conference 2025 학생 혁신 챌린지 3위, “Haptic Latch: 차량 도어 메커니즘의 햅틱 피드백을 통한 탑승자 안전성 향상”",
-  "awd-2": "사내(JAVA) 경진대회 대상, Health Keeper",
+  "awd-4": "ITRC 창의자율과제 우수상, <strong>초실감 XR 연구센터</strong>",
+  "awd-3": "<strong>AsiaHaptics 2026</strong> 베스트 포스터상, “Soft Pneumatic Actuator for AR, VR, and Feel-Through Sensation”",
+  "awd-1": "<strong>IEEE World Haptics Conference 2025</strong> 학생 혁신 챌린지 3위, “Haptic Latch: 차량 도어 메커니즘의 햅틱 피드백을 통한 탑승자 안전성 향상”",
+  "awd-2": "<strong>사내(JAVA) 경진대회</strong> 대상, Health Keeper",
 
   "research-h2": "🔬 연구: 햅틱스 및 촉각 인터페이스",
   "research-lead": "제 대학원 연구는 신체 착용형 햅틱 인터페이스에 관한 것으로, 하드웨어를 만들고 신호를 수집하며 그 의미를 분석한 뒤 결과를 촉각으로 렌더링하는 과정을 다룹니다.",
