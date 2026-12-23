@@ -434,14 +434,14 @@ renderCards(PROJECTS.patents || [], "patents");
 renderCards(PROJECTS.team, "team-projects");
 renderCards(PROJECTS.personal, "personal-projects");
 
-// News year bubbles: build one per year found in the list and show the latest first.
+// News year bubbles: one per year found in the list, "All" shown first.
+// The list scrolls inside itself, five items at a time.
 function initNewsYears() {
   const bar = document.getElementById("news-years");
   if (!bar) return;
   const items = [...document.querySelectorAll(".news-list > li")];
   const yearOf = (li) => li.querySelector(".news-date").textContent.trim().slice(-4);
   const years = [...new Set(items.map(yearOf))].sort().reverse();
-  const allButton = bar.querySelector('[data-year="all"]');
 
   years.forEach((year) => {
     const button = document.createElement("button");
@@ -449,20 +449,38 @@ function initNewsYears() {
     button.className = "news-year";
     button.dataset.year = year;
     button.textContent = year;
-    bar.insertBefore(button, allButton);
+    bar.appendChild(button);
   });
+
+  const list = document.querySelector(".news-list");
+  const VISIBLE = 5;
+
+  // Item heights vary with width and language, so measure instead of hardcoding.
+  const fitNewsList = () => {
+    const shown = items.filter((li) => !li.hidden);
+    if (shown.length <= VISIBLE) {
+      list.style.maxHeight = "";
+      return;
+    }
+    const height = shown.slice(0, VISIBLE).reduce((sum, li) => sum + li.offsetHeight, 0);
+    list.style.maxHeight = `${height}px`;
+  };
+  const observer = new ResizeObserver(fitNewsList);
+  items.forEach((li) => observer.observe(li));
 
   const select = (year) => {
     items.forEach((li) => { li.hidden = year !== "all" && yearOf(li) !== year; });
     bar.querySelectorAll(".news-year").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.year === year));
     });
+    fitNewsList();
+    list.scrollTop = 0;
   };
 
   bar.addEventListener("click", (e) => {
     const button = e.target.closest(".news-year");
     if (button) select(button.dataset.year);
   });
-  select(years[0]);
+  select("all");
 }
 initNewsYears();

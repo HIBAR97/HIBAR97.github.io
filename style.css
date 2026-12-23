@@ -917,7 +917,7 @@ ul.plain .sub {
 @media (max-width: 860px) {
   .two-col {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 36px;
   }
 
   .modal-body {
@@ -1044,8 +1044,10 @@ ul.plain .sub {
   }
 
   .wide-columns {
-    column-count: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 72px;
+    align-items: start;
   }
 
   /* Drop the rules inside the wrapper. A column break can land right after
@@ -1065,7 +1067,7 @@ ul.plain .sub {
      each stack within their own text column instead of splitting again. */
   .wide-columns .two-col {
     grid-template-columns: 1fr;
-    gap: 0;
+    gap: 40px;
   }
 }
 
@@ -1107,7 +1109,22 @@ ul.plain .sub {
   border-bottom: none;
 }
 
-/* Breathing room between News and Education/Awards in the single-column layout. */
-.wide-columns > hr {
-  margin: 64px 0 48px;
+/* News scrolls inside its own box. */
+.news-list {
+  overflow-y: auto;
+  padding-right: 12px;
+}
+
+.news-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.news-list::-webkit-scrollbar-thumb {
+  background: rgba(127, 127, 127, 0.35);
+  border-radius: 999px;
+}
+
+.news-list::-webkit-scrollbar-track {
+  background: rgba(127, 127, 127, 0.08);
+  border-radius: 999px;
 }
